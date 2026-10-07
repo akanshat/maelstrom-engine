@@ -29,10 +29,12 @@ This repository tracks my implementation of key concepts from Designing Data-Int
 maelstrom-engine/
 ├── cmd/
 │   └── node/
-│       └── main.go       # Entry point; wires Maelstrom RPC routes & thread-safe handlers
+│       └── main.go       # Entry point, wires Maelstrom RPC routes & thread-safe handlers
 ├── pkg/
 │   └── idgen/
 │       └── idgen.go      # Snowflake generator wrapper & worker ID string parser
+|   └── gossip/
+│       └── gossip.go      # Gossip defines struct with a mutex and messages slice
 ├── go.mod                # Module dependencies (bwmarrin/snowflake, maelstrom SDK)
 └── README.md
 ```
@@ -50,11 +52,14 @@ maelstrom-engine/
 `maelstrom test -w echo --bin ~/go/bin/maelstrom-engine --node-count 1 --time-limit 10`
 #### 2. Unique ID Generator Test (With Partition Nemesis)
 `maelstrom test -w unique-ids --bin ~/go/bin/maelstrom-engine --time-limit 30 --rate 1000 --node-count 3 --availability total --nemesis partition`
+#### 3a. Single-Node Broadcast
+`./maelstrom test -w broadcast --bin ~/go/bin/maelstrom-broadcast --node-count 1 --time-limit 20 --rate 10`
 
 ## Challenge Roadmap
 - [x] Challenge 1: Echo Protocol
 - [x] Challenge 2: Distributed Unique ID Generator
 - [ ] Challenge 3: Broadcast & Gossip Protocols
+    - [x] 3a: Single Node Broadcast
 - [ ] Challenge 4: Grow-Only Counter (CRDTs)
 - [ ] Challenge 5: Kafka-Style Multi-Node Replication Log
 - [ ] Challenge 6: Linearizable Key-Value Store
