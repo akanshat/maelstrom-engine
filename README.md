@@ -43,7 +43,8 @@ maelstrom-engine/
 ### Prerequisites: 
 - Go 1.21+
 - Java Runtime Environment (JRE) (Required by Jepsen Maelstrom CLI harness)
-- Maelstrom CLI Tool installed in your executable path 
+- Maelstrom CLI Tool on your PATH: download and extract the [latest release](https://github.com/jepsen-io/maelstrom/releases), then add its folder to PATH, e.g. `export PATH="$HOME/maelstrom:$PATH"`. Don't symlink the `maelstrom` script, because it looks for `lib/maelstrom.jar` next to its own path.
+
 `go build -o ~/go/bin/maelstrom-engine ./cmd/node/main.go`
 
 ### Run Maelstrom Verification Suites
@@ -53,7 +54,7 @@ maelstrom-engine/
 #### 2. Unique ID Generator Test (With Partition Nemesis)
 `maelstrom test -w unique-ids --bin ~/go/bin/maelstrom-engine --time-limit 30 --rate 1000 --node-count 3 --availability total --nemesis partition`
 #### 3a. Single-Node Broadcast
-`./maelstrom test -w broadcast --bin ~/go/bin/maelstrom-broadcast --node-count 1 --time-limit 20 --rate 10`
+`maelstrom test -w broadcast --bin ~/go/bin/maelstrom-engine --node-count 1 --time-limit 20 --rate 10`
 
 ## Challenge Roadmap
 - [x] Challenge 1: Echo Protocol
